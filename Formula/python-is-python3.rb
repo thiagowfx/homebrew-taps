@@ -8,7 +8,9 @@ class PythonIsPython3 < Formula
   depends_on "python"
 
   def install
-    bin.install_symlink Formula["python"].opt_bin/"python3" => "python"
-    bin.install_symlink Formula["python"].opt_bin/"pip3" => "pip"
+    # Symlink via the stable opt path; install_symlink resolves to the
+    # versioned Cellar path, which breaks on every python upgrade.
+    (bin/"python").make_symlink HOMEBREW_PREFIX/"opt/python/bin/python3"
+    (bin/"pip").make_symlink HOMEBREW_PREFIX/"opt/python/bin/pip3"
   end
 end
