@@ -10,6 +10,7 @@ class PythonIsPython3 < Formula
   def install
     # Symlink via the stable opt path; install_symlink resolves to the
     # versioned Cellar path, which breaks on every python upgrade.
+    bin.mkpath
     (bin/"python").make_symlink HOMEBREW_PREFIX/"opt/python/bin/python3"
     (bin/"pip").make_symlink HOMEBREW_PREFIX/"opt/python/bin/pip3"
   end
