@@ -14,4 +14,8 @@ class PythonIsPython3 < Formula
     (bin/"python").make_symlink HOMEBREW_PREFIX/"opt/python/bin/python3"
     (bin/"pip").make_symlink HOMEBREW_PREFIX/"opt/python/bin/pip3"
   end
+
+  test do
+    system bin/"python", "--version"
+  end
 end
