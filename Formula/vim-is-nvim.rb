@@ -8,6 +8,13 @@ class VimIsNvim < Formula
   depends_on "neovim"
 
   def install
-    bin.install_symlink Formula["neovim"].opt_bin/"nvim" => "vim"
+    # Symlink via the stable opt path; install_symlink resolves to the
+    # versioned Cellar path, which breaks on every neovim upgrade.
+    bin.mkpath
+    (bin/"vim").make_symlink HOMEBREW_PREFIX/"opt/neovim/bin/nvim"
+  end
+
+  test do
+    system bin/"vim", "--version"
   end
 end
