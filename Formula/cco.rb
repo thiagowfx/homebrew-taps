@@ -7,7 +7,6 @@ class Cco < Formula
   def install
     libexec.install "cco", "lib", "sandbox"
 
-    # Patch the installation directory detection to point to libexec
     inreplace libexec/"cco",
       'CCO_INSTALLATION_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"',
       "CCO_INSTALLATION_DIR=\"#{libexec}\""
